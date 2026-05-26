@@ -1,0 +1,33 @@
+{
+  "manifest_version": "1.0",
+  "name": "Pooled final-answer override gate",
+  "description": "494-row override gate pooled across MATH-500, OmniMath, and AI-MO. Each row is a (problem, candidate) pair that the static checker rejected and that an override consumer may rescue.",
+  "gate": {
+    "n_rows": 494,
+    "n_positives_at_zero_FR": 275,
+    "generator_families": 3,
+    "generator_pool_size": "three generator families across MATH-500, OmniMath, and AI-MO"
+  },
+  "construction": {
+    "rejector": "static_checker",
+    "rejector_description": "Contract-side validator that applies strict and symbolic final-answer matching, rationale-overlap thresholds, and structural-consistency checks. Independent from the two-clause lexical rule that this gate is later used to audit.",
+    "labels": {
+      "positive": "candidate is in fact correct (verified by reference math parser + manual spot-check on a stratified subsample)",
+      "negative": "candidate is in fact incorrect"
+    },
+    "independence_from_rule_features": "The static checker does not consult body_token_count or the contradiction cue list when deciding which rows enter the gate. The 20-token body-length threshold is the validator's pre-existing support-length floor, separate from the gate-construction criterion."
+  },
+  "evaluation_protocol": {
+    "primary_metric": "rescues at zero false rescues",
+    "secondary_metric": "rescues at high-recall threshold for consumers that admit no zero-FR operating point",
+    "consumer_inventory": "see Table 1 of the paper and Appendix A"
+  },
+  "split_provenance": {
+    "disjoint_from": [
+      "461_problem_bon_pool",
+      "alternative_gate_judge_defined_three_pools",
+      "alternative_gate_math_verify_external_pool"
+    ]
+  },
+  "intended_use": "non-commercial academic research, consistent with the MATH, OmniMath, and AI-MO upstream licenses"
+}

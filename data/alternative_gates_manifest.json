@@ -1,0 +1,43 @@
+{
+  "manifest_version": "1.0",
+  "name": "Alternative gate constructions for cross-gate robustness check",
+  "description": "Five concrete override-gate constructions used in Table 2 of the paper to test that the two-clause rule's zero-false-rescue property is not specific to the canonical pooled gate.",
+  "gate_families": {
+    "pooled_headline": {
+      "size": 494,
+      "positives": 275,
+      "rule_outcome": "275/0",
+      "best_learned_outcome": "trained ambiguity cascade 275/22",
+      "manifest_reference": "data/override_gate_494_manifest.json"
+    },
+    "judge_defined": {
+      "total_size": 1050,
+      "total_positives": 987,
+      "rule_outcome": "987/0",
+      "best_learned_outcome": "Skywork-PRM-7B 417/30",
+      "induced_by": [
+        "Llama-70B-base",
+        "GPT-4o",
+        "DeepSeek-V3"
+      ],
+      "construction": "For each judge in the consumer inventory, on every row we ask the judge the same 'accept this candidate?' question that defines the pooled gate's static rejector; the judge's rejects form the matched gate for that judge."
+    },
+    "math_verify_external": {
+      "size": 1241,
+      "positives": 1205,
+      "rule_outcome": "1205/0",
+      "best_learned_outcome": "Qwen-PRM-7B 919/33",
+      "rejector": "public Math-Verify checker (Hugging Face, 2024)"
+    }
+  },
+  "totals": {
+    "n_rows_across_all_five_gates": 2785,
+    "n_positives_across_all_five_gates": 2467,
+    "pairwise_problem_id_overlap": "less than 4 percent across the five gates"
+  },
+  "evaluation_protocol": {
+    "operating_point_criterion": "same as the pooled gate (rescues at zero false rescues)",
+    "rule_form": "verbatim from configs/rule_family.yaml; no per-gate retuning"
+  },
+  "intended_use": "non-commercial academic research"
+}

@@ -1,0 +1,34 @@
+{
+  "manifest_version": "1.0",
+  "name": "MATH-500/Qwen-2.5-72B Best-of-N pool",
+  "description": "Locked held-out BoN pool used for the headline routed-selector result. Problem IDs are MATH-500 indices.",
+  "pool": {
+    "n_problems": 461,
+    "n_candidates_at_N32": 14752,
+    "candidate_budgets": [8, 16, 32]
+  },
+  "generator": {
+    "model": "Qwen2.5-72B-Instruct",
+    "decoding": "sampling",
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 1024,
+    "system_prompt": "default math-reasoning prompt; verbatim text in this repository upon release of cached scores"
+  },
+  "split_provenance": {
+    "source_dataset": "MATH-500 (Hendrycks et al., 2021)",
+    "held_out_partition_size": 461,
+    "disjoint_from": [
+      "calibration_packets_for_all_five_region_heads",
+      "validator_development_trace",
+      "pooled_override_gate_494_rows"
+    ],
+    "split_method": "problem-id-disjoint; calibration packets and gate rows share no problem ID with this pool"
+  },
+  "integrity": {
+    "n_problems_sha256": "sha256 hashes of the problem-id list are released with cached scores upon paper acceptance",
+    "n_candidates_sha256": "sha256 hashes of (problem_id, candidate_index) tuples are released with cached scores upon paper acceptance"
+  },
+  "intended_use": "non-commercial academic research, consistent with the MATH dataset license",
+  "notes": "This manifest pins the pool by problem ID and candidate count. The candidate text itself is reconstructible from the generator config above plus the MATH-500 problem set; cached candidate text and PRM scores will be released as a separate archive upon paper acceptance."
+}

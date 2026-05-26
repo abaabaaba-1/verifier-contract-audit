@@ -1,0 +1,298 @@
+{
+  "cells": {
+    "ai_mo_llama70b": {
+      "candidate_file": "results/pools/pool_ai_mo_llama70b_v1/candidates.jsonl",
+      "candidate_file_sha256": "0173c38aab3555d0271ebfd24c684e3f218585b312c288af216cd3b3d919bdd0",
+      "decision_region_mismatches": [],
+      "decisions_file": "results/bon_arm_results_v1/ai_mo_llama70b/N32/bon_prm_stage2/per_problem_decisions.jsonl",
+      "decisions_file_sha256": "4816911359a9b47659d4e54454f9a5d3f8f612580ff9d4d3d62fabd4a62e356b",
+      "display": "AI-MO / Llama-70B",
+      "feature_errors": [],
+      "n_candidates": 1536,
+      "n_decision_region_mismatches": 0,
+      "n_decisions": 48,
+      "n_feature_errors": 0,
+      "n_problems": 48,
+      "pool_id": "pool_ai_mo_llama70b_v1",
+      "pool_sha256": "0173c38aab3555d0271ebfd24c684e3f218585b312c288af216cd3b3d919bdd0",
+      "region_counts": {
+        "ambiguity_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "ambiguity_full_support_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "fallback": {
+          "candidate_count": 1441,
+          "problem_count": 48,
+          "winner_correct_count": 5,
+          "winner_count": 34
+        },
+        "false_positive_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "inconsistent_body_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "multi_answer_band": {
+          "candidate_count": 95,
+          "problem_count": 17,
+          "winner_correct_count": 14,
+          "winner_count": 14
+        }
+      },
+      "short": "AI-MO-L"
+    },
+    "ai_mo_qwen72b": {
+      "candidate_file": "results/pools/pool_ai_mo_qwen72b_v1/candidates.jsonl",
+      "candidate_file_sha256": "488f4fcfb1cc6d04a92eda8d530781ce9026c7ded498eb6c76689bcefa23f1ee",
+      "decision_region_mismatches": [],
+      "decisions_file": "results/bon_arm_results_v1/ai_mo_qwen72b/N32/bon_prm_stage2/per_problem_decisions.jsonl",
+      "decisions_file_sha256": "f3be1b615f01685a50d84db4538635ad7f4252d88f8dca6875a11e5334cf64df",
+      "display": "AI-MO / Qwen-72B",
+      "feature_errors": [],
+      "n_candidates": 1536,
+      "n_decision_region_mismatches": 0,
+      "n_decisions": 48,
+      "n_feature_errors": 0,
+      "n_problems": 48,
+      "pool_id": "pool_ai_mo_qwen72b_v1",
+      "pool_sha256": "488f4fcfb1cc6d04a92eda8d530781ce9026c7ded498eb6c76689bcefa23f1ee",
+      "region_counts": {
+        "ambiguity_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "ambiguity_full_support_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "fallback": {
+          "candidate_count": 1453,
+          "problem_count": 48,
+          "winner_correct_count": 9,
+          "winner_count": 34
+        },
+        "false_positive_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "inconsistent_body_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "multi_answer_band": {
+          "candidate_count": 83,
+          "problem_count": 15,
+          "winner_correct_count": 14,
+          "winner_count": 14
+        }
+      },
+      "short": "AI-MO-Q"
+    },
+    "math500_qwen72b": {
+      "candidate_file": "results/pools/pool_math500_qwen72b_v1/candidates.jsonl",
+      "candidate_file_sha256": "a52d7fb1a4dd63a83f5d2d75575a0f000a76f1cbd783c557b19bfe369c18b19d",
+      "decision_region_mismatches": [],
+      "decisions_file": "results/bon_arm_results_v1/math500_qwen72b/N32/bon_prm_stage2/per_problem_decisions.jsonl",
+      "decisions_file_sha256": "0007b52f5e2c7ef3e6a0a5a970c0720cae5fd1c38ee047051e908ac8a2254b74",
+      "display": "MATH-500 / Qwen-72B",
+      "feature_errors": [],
+      "n_candidates": 14752,
+      "n_decision_region_mismatches": 0,
+      "n_decisions": 461,
+      "n_feature_errors": 0,
+      "n_problems": 461,
+      "pool_id": "pool_math500_qwen72b_v1",
+      "pool_sha256": "a52d7fb1a4dd63a83f5d2d75575a0f000a76f1cbd783c557b19bfe369c18b19d",
+      "region_counts": {
+        "ambiguity_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "ambiguity_full_support_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "fallback": {
+          "candidate_count": 13300,
+          "problem_count": 456,
+          "winner_correct_count": 190,
+          "winner_count": 313
+        },
+        "false_positive_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "inconsistent_body_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "multi_answer_band": {
+          "candidate_count": 1452,
+          "problem_count": 163,
+          "winner_correct_count": 148,
+          "winner_count": 148
+        }
+      },
+      "short": "M500-Q"
+    },
+    "omni_math_llama70b": {
+      "candidate_file": "results/pools/pool_omni_math_llama70b_v1/candidates.jsonl",
+      "candidate_file_sha256": "e80990f5da286d7cb30f79b32dfbdbcb6123418b0b113458447715a90000843d",
+      "decision_region_mismatches": [],
+      "decisions_file": "results/bon_arm_results_v1/omni_math_llama70b/N32/bon_prm_stage2/per_problem_decisions.jsonl",
+      "decisions_file_sha256": "222d455a7d2e9e55c67e043611a2eba71e13b01574c0d91424d1fb74849f7242",
+      "display": "OmniMath / Llama-70B",
+      "feature_errors": [],
+      "n_candidates": 4812,
+      "n_decision_region_mismatches": 0,
+      "n_decisions": 151,
+      "n_feature_errors": 0,
+      "n_problems": 151,
+      "pool_id": "pool_omni_math_llama70b_v1",
+      "pool_sha256": "e80990f5da286d7cb30f79b32dfbdbcb6123418b0b113458447715a90000843d",
+      "region_counts": {
+        "ambiguity_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "ambiguity_full_support_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "fallback": {
+          "candidate_count": 4306,
+          "problem_count": 151,
+          "winner_correct_count": 2,
+          "winner_count": 106
+        },
+        "false_positive_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "inconsistent_body_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "multi_answer_band": {
+          "candidate_count": 506,
+          "problem_count": 46,
+          "winner_correct_count": 45,
+          "winner_count": 45
+        }
+      },
+      "short": "Omni-L"
+    },
+    "omni_math_qwen72b": {
+      "candidate_file": "results/pools/pool_omni_math_qwen72b_v1/candidates.jsonl",
+      "candidate_file_sha256": "0e4f31b7a4d898c400095f6957428b080b234133f9c951ba0d749eadae02afdb",
+      "decision_region_mismatches": [],
+      "decisions_file": "results/bon_arm_results_v1/omni_math_qwen72b/N32/bon_prm_stage2/per_problem_decisions.jsonl",
+      "decisions_file_sha256": "19cef5a6ad3e60df7da50b623c26768d983845109681de98da1a23b66432f521",
+      "display": "OmniMath / Qwen-72B",
+      "feature_errors": [],
+      "n_candidates": 5120,
+      "n_decision_region_mismatches": 0,
+      "n_decisions": 160,
+      "n_feature_errors": 0,
+      "n_problems": 160,
+      "pool_id": "pool_omni_math_qwen72b_v1",
+      "pool_sha256": "0e4f31b7a4d898c400095f6957428b080b234133f9c951ba0d749eadae02afdb",
+      "region_counts": {
+        "ambiguity_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "ambiguity_full_support_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "fallback": {
+          "candidate_count": 4658,
+          "problem_count": 156,
+          "winner_correct_count": 37,
+          "winner_count": 128
+        },
+        "false_positive_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "inconsistent_body_band": {
+          "candidate_count": 0,
+          "problem_count": 0,
+          "winner_correct_count": 0,
+          "winner_count": 0
+        },
+        "multi_answer_band": {
+          "candidate_count": 462,
+          "problem_count": 35,
+          "winner_correct_count": 32,
+          "winner_count": 32
+        }
+      },
+      "short": "Omni-Q"
+    }
+  },
+  "inputs": {
+    "pool_registry": "workspace/manifests/pool_registry.json",
+    "pool_registry_sha256": "2dd7affa143772096c54e325139bafeb4ca1f9757563c9d04b36c8646da4e208"
+  },
+  "regions": [
+    "ambiguity_band",
+    "ambiguity_full_support_band",
+    "multi_answer_band",
+    "false_positive_band",
+    "inconsistent_body_band",
+    "fallback"
+  ],
+  "rev": "phaseE-region-coverage-v1",
+  "schema": {
+    "candidate_count": "number of frozen candidates assigned to region",
+    "problem_count": "distinct problems with >=1 candidate in region",
+    "table_entry": "candidate_count/problem_count/winner_count",
+    "winner_count": "problems where the N=32 selective winner came from region"
+  }
+}

@@ -1,0 +1,85 @@
+# Frozen contract-region predicates for the routed selector.
+#
+# Each candidate a is mapped to a 4-tuple of bounded static checks
+# phi(a) = (p_1, p_2, p_3, p_4):
+#
+#   p_1 = strict_final_match
+#         Literal final-answer equality against the reference.
+#   p_2 = symbolic_final_match
+#         Canonicalised numeric/symbolic equivalence via the reference
+#         math parser.
+#   p_3 = reference_rationale_overlap
+#         Token-overlap between candidate body and reference rationale
+#         exceeds a fixed threshold after stop-word removal.
+#   p_4 = structural_consistency
+#         No intra-body answer disagreement and no contradiction cue
+#         from the same locked cue list used by the rule family.
+#
+# All four predicates depend only on the candidate text, the problem,
+# and the reference; none consults a learned scorer. The predicates
+# were locked during the validator's development trace and the early
+# ambiguity_band census, both of which share no problem ID with the
+# 461-problem MATH-500 BoN pool or the 494-row pooled override gate.
+
+predicate_vector:
+  - name: p_1
+    feature: strict_final_match
+    type: boolean
+  - name: p_2
+    feature: symbolic_final_match
+    type: boolean
+  - name: p_3
+    feature: reference_rationale_overlap
+    type: boolean
+    threshold_provenance: locked_in_validator_dev_trace
+  - name: p_4
+    feature: structural_consistency
+    type: boolean
+
+contract_regions:
+  - name: ambiguity_band
+    signature_p1_p2_p3_p4: [false, true, true, false]
+    description: >
+      Symbolic but not literal match; body cites the reference;
+      structural check trips on a competing mention.
+
+  - name: multi_answer_band
+    signature_p1_p2_p3_p4: [false, true, false, true]
+    description: >
+      Symbolic match without rationale overlap; structurally
+      consistent.
+
+  - name: ambiguity_full_support_band
+    signature_p1_p2_p3_p4: [false, true, true, true]
+    description: >
+      Symbolic match with full rationale support and structural
+      consistency.
+
+  - name: false_positive_band
+    signature_p1_p2_p3_p4: [false, false, true, true]
+    description: >
+      Neither literal nor symbolic match, but body looks fully
+      supported (trigger fires on label-negative rows).
+
+  - name: inconsistent_body_band
+    signature_p1_p2_p3_p4: [true, true, true, false]
+    description: >
+      Literal and symbolic match with rationale support but body trips
+      the structural check.
+
+fallback_region:
+  symbol: "∅"
+  description: >
+    Tuples that match none of the five exact signatures (11 of the 16
+    possible 4-tuples) fall back to the PRM scalar. No region head
+    contributes a correction in fallback rows.
+
+provenance:
+  locked_at: validator_development_phase
+  disjointness:
+    bon_pool_disjoint: true
+    override_gate_disjoint: true
+    notes: >
+      Region definitions were frozen on data that shares no problem ID
+      with either the 461-problem BoN pool or the 494-row pooled
+      override gate.

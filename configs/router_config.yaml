@@ -1,0 +1,61 @@
+# Routed selector composition rule.
+#
+# For each candidate a, the routed selector computes:
+#
+#   S_router(a) = r_theta(q, a)
+#                 + 1{R != null} * 0.5 * (2 * h_R(psi_sig(a)) - 1)
+#
+# where r_theta is the frozen PRM scalar, R is the contract region
+# selected by phi(a) (see region_predicates.yaml), h_R is a per-region
+# logistic head over signature features psi_sig(a), and 0.5 is the
+# composition weight. The selector returns argmax_a S_router(a) over
+# the BoN pool.
+
+base_scorer:
+  family: PRM
+  model: Qwen2.5-Math-PRM-7B
+  aggregation: last_step
+  frozen: true
+
+composition:
+  weight_kappa: 0.5
+  bounded_correction_range: [-0.5, +0.5]
+  fallback: |
+    When phi(a) does not match any of the five frozen region
+    signatures, S_router(a) = r_theta(q, a). No region head fires.
+
+region_heads:
+  type: logistic_regression
+  features: psi_sig(a)
+  feature_vector:
+    - body_token_count
+    - distinct_mention_count
+    - agreement_mention_count
+    - contradiction_flag
+    - discourse_marker_count
+  feature_standardisation: z_score_per_calibration_packet
+  regularisation:
+    method: L2
+    lambda: 1.0
+  output_range: [0.0, 1.0]
+
+three_stage_protocol:
+  - stage: design
+    locked_artefacts:
+      - predicate_vector
+      - region_signatures
+    data_source: validator_dev_trace + ambiguity_band_census
+    disjoint_from: [bon_pool, override_gate]
+
+  - stage: calibration
+    per_region_head_fit_on: calibration_packet
+    excluded_problem_ids:
+      - all_problem_ids_in_461_problem_bon_pool
+      - all_problem_ids_in_494_row_override_gate
+
+  - stage: evaluation
+    artefacts_evaluated: [bon_pool_461, override_gate_494]
+    region_map: frozen
+    region_heads: frozen
+    composition_weight: frozen
+    further_tuning: none

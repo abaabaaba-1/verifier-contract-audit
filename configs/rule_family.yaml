@@ -1,0 +1,61 @@
+# Two-clause lexical rule used as the headline override-gate consumer.
+#
+# The rule is g_lex(a) = 1{B(a) >= 20 AND C(a) = 0}, where B(a) is the
+# candidate body token count (after removing the final-answer span) and
+# C(a) is the frozen contradiction flag described below.
+#
+# Both clauses are inherited from the static checker's pre-existing
+# support-length and contradiction criteria; the rule was frozen before
+# the headline comparison. The 20-token threshold is the static
+# checker's pre-existing support-length floor and is independent of the
+# 494-row pooled gate construction.
+
+rule_name: two_clause_lexical_rule
+
+body_length_clause:
+  feature: body_token_count
+  operator: ">="
+  threshold: 20
+  notes: >
+    Body token count is computed on the candidate text after the
+    final-answer span is removed by the contract-side validator's
+    final-answer parser. The threshold of 20 is the validator's
+    pre-existing support-length floor; it is not a hyperparameter of
+    this audit.
+
+contradiction_clause:
+  feature: contradiction_flag
+  operator: "=="
+  value: 0
+  cue_list:
+    primary_substrings:
+      - "incorrectly"
+      - "contradict"
+      - "disagree"
+      - "conflict"
+      - "incompatible"
+    adversative_connectors:
+      - "but"
+      - "while"
+      - "yet"
+      - "however"
+    activation_rule: >
+      Flag is set to 1 if any primary substring appears in the candidate
+      body, OR if an adversative connector co-occurs with multiple
+      distinct final-answer mentions in the candidate body.
+
+inheritance:
+  source: contract_side_validator
+  frozen_at: pre_gate_assembly
+  notes: >
+    Both clauses, the cue list, the threshold, and the adversative
+    connector list are taken verbatim from the static checker that
+    was already running before the 494-row pooled gate was assembled.
+    No clause, threshold, or cue was tuned to the headline gate.
+
+discovery_audit:
+  method: leave_one_arena_out_decision_tree
+  feature_pool_size: 27
+  body_length_primary_split_frequency: "14/15 folds"
+  contradiction_secondary_split_frequency: "15/15 folds"
+  exhaustive_two_clause_boolean_search: best_feature_pair_unique_up_to_equivalent_encodings
