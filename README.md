@@ -37,13 +37,8 @@ the paper.
 │                                           external, plus the headline pooled
 │                                           gate)
 ├── results/
-│   ├── alpha_beta_table.json              region-head calibration outcomes
-│   │                                       (composition weights, calibration n,
-│   │                                       held-out accuracy)
-│   ├── region_coverage.json               per-cell region coverage for the
-│   │                                       routed selector across pools
-│   └── bon_summary.json                   pass@1 numbers per system, per N,
-│                                           with paired-bootstrap CIs
+│   └── region_coverage.json               per-cell region coverage for the
+│                                           routed selector across pools
 └── scripts/
     ├── reproduce_table1.py                override-gate audit (Table 1)
     ├── reproduce_table3.py                Best-of-N pool (Table 3)
@@ -58,7 +53,7 @@ the paper.
 This repository is the audit's **inspection layer**. It contains:
 
 - The **frozen contract artifacts**: rule definition, region predicates, router
-  composition rule, calibration outcomes.
+  composition rule.
 - The **locked pool manifests**: row-level IDs and metadata so a reviewer can
   reconstruct the held-out partitions exactly.
 - **Reproduction entry points**: scripts that pin every audit table to a
@@ -74,9 +69,10 @@ This repository does **not** redistribute:
   ArmoRM, CompassVerifier, xVerify, Qwen2.5-72B-Instruct,
   Llama-3.1-70B-Instruct, etc.). These are accessed via their official Hugging
   Face releases.
-- Cached score arrays for the full N=32 BoN pool. These will be released
-  separately upon paper acceptance via a permanent archival mirror; their hashes
-  are pinned in `data/locked_bon_pool_manifest.json` for integrity verification.
+- Cached score arrays for the full N=32 BoN pool, per-region calibration
+  outcomes, and aggregated pass@1 / rescue tables. These will be released
+  separately upon paper acceptance via a permanent archival mirror; their
+  hashes are pinned in the manifests in `data/` for integrity verification.
 
 See `THIRD_PARTY_LICENSES.md` for the full license inventory and access
 instructions.
